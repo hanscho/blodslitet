@@ -239,10 +239,21 @@
         backgroundColor: 'var(--color-light-blue)',
         textColor: 'var(--color-dark-blue)',
       });
+      const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const gridOptions = {
         theme: gridTheme,
         onCellFocused: onCellFocused,
         onFilterChanged: onFilterChanged,
+        quickFilterParser: (quickFilter) => quickFilter.split(/[- &/()'.,]/),
+        quickFilterMatcher: (quickFilterParts, rowQuickFilterAggregateText) => {
+          return quickFilterParts.every((part) => {
+            // \b treats non-ASCII characters as word boundaries,
+            // so use word boundaries that may occur according to
+            // `nameRegex` and `clubRegex` plus \n which ag-grid uses as column separator
+            const regex = new RegExp(`(^|[- &/()'.,\n])${escapeRegExp(part)}`, 'i');
+            return regex.test(rowQuickFilterAggregateText);
+          });
+        },
         columnDefs: [
           {
             ...col,
@@ -257,7 +268,14 @@
           { ...col, width: 250, field: 'firstName', headerName: 'Fornavn', sort: 'asc', sortIndex: 1 },
           { ...col, width: 200, field: 'lastName', headerName: 'Etternavn', sort: 'asc', sortIndex: 2 },
           { ...col, width: 250, field: 'club', headerName: 'Klubb' },
-          { ...col, width: 100, field: 'hasEventor', headerName: 'Eventor', cellDataType: 'boolean' },
+          {
+            ...col,
+            width: 100,
+            field: 'hasEventor',
+            headerName: 'Eventor',
+            cellDataType: 'boolean',
+            getQuickFilterText: () => '',
+          },
           {
             ...col,
             filter: false,
@@ -266,6 +284,7 @@
             field: 'years',
             headerName: `${firstYear} - ${currentYear}`,
             cellDataType: 'object',
+            getQuickFilterText: () => '',
             cellRenderer: participationCellRenderer,
           },
         ],
