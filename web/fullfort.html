@@ -26,11 +26,13 @@
       .competitorInfo {
         margin: 5px;
       }
-      html,
-      input {
+      html {
         font-family: Verdana, Arial;
         background-color: var(--color-bright-blue);
         color: var(--color-dark-blue);
+      }
+      form {
+        margin: 0;
       }
       input {
         font-family: Verdana, Arial;
@@ -52,8 +54,9 @@
         border-style: solid;
         border-color: var(--color-offwhite);
         border-radius: 3.40282e38px;
-        width: 28px;
-        height: 28px;
+        min-width: 60px;
+        width: 60px;
+        height: 60px;
         vertical-align: top;
         margin: 5px;
         padding: 0;
@@ -283,7 +286,7 @@
   </head>
   <body>
     <div style="display: flex; flex-direction: column; height: 100vh">
-      <h1>
+      <div style="display: flex">
         <svg class="blodslitet-logo" width="28.577629mm" height="28.577629mm" viewBox="0 0 28.577629 28.577629">
           <circle id="circle" cx="14.347592" cy="14.304101" r="13.289" />
           <path
@@ -300,7 +303,6 @@
           />
           <circle id="head" cx="17.603914" cy="10.880151" r="1.1799999" />
         </svg>
-        Blodslitets slitere
         <svg class="fsk-logo" width="29.633333mm" height="29.633333mm" viewBox="0 0 29.633333 29.633333">
           <circle id="circle" cx="14.777613" cy="14.777613" r="13.679246" />
           <path
@@ -328,23 +330,30 @@
             id="s"
           />
         </svg>
-      </h1>
-      <form onsubmit="return applyQuickFilter();">
-        <p>
-          <input
-            id="quickFilter"
-            style="width: 300"
-            type="search"
-            placeholder="Navn og/eller klubb"
-            spellcheck="false"
-          />
-          <button onclick="applyQuickFilter()" style="margin-right: 15px">Søk</button>
-          <span id="filteredCount"></span>
-          <span>Klikk på et navn for å vise årstall og klasser.</span>
-          <span>Ved feil, ta kontakt med forrige løpsleder.</span>
-          <span>Kun godkjente løp teller.</span>
-        </p>
-      </form>
+        <div style="min-width: 380px">
+          <h1>Blodslitets slitere</h1>
+          <form onsubmit="return applyQuickFilter();">
+            <p>
+              <input
+                id="quickFilter"
+                style="width: 300px"
+                type="search"
+                placeholder="Navn og/eller klubb"
+                spellcheck="false"
+              />
+              <button onclick="applyQuickFilter()" style="margin-right: 15px">Søk</button>
+            </p>
+          </form>
+        </div>
+        <div style="display: flex; align-items: flex-end">
+          <p>
+            <span id="filteredCount"></span>
+            <span>Klikk på et navn for å vise årstall og klasser.</span>
+            <span>Ved feil, ta kontakt med forrige løpsleder.</span>
+            <span>Kun godkjente løp teller.</span>
+          </p>
+        </div>
+      </div>
       <div style="flex: 1; width: 100%">
         <div id="theGrid" style="width: 100%; height: 100%"></div>
       </div>
