@@ -5,6 +5,7 @@
     <title>Blodslitets slitere</title>
     <style>
       :root {
+        color-scheme: light dark;
         --color-gray-600: oklch(44.6% 0.03 256.802);
         --color-black: #000;
         --color-offwhite: #fcf6f2;
@@ -36,8 +37,8 @@
       }
       input {
         font-family: Verdana, Arial;
-        background-color: var(--color-light-blue);
-        color: var(--color-dark-blue);
+        background-color: light-dark(var(--color-light-blue), var(--color-dark-blue));
+        color: light-dark(var(--color-dark-blue), var(--color-light-blue));
       }
       ::placeholder {
         color: var(--color-gray-600);
@@ -230,16 +231,38 @@
         element.innerHTML = `${count} rad${count === 1 ? '' : 'er'}.`;
       }
 
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyThemeToGrid(matchesDark) {
+        document.documentElement.setAttribute('data-ag-theme-mode', matchesDark ? 'dark' : 'light');
+      }
+      applyThemeToGrid(mediaQuery.matches);
+      mediaQuery.addEventListener('change', (event) => {
+        applyThemeToGrid(event.matches);
+      });
+
+      const gridTheme = agGrid.themeQuartz
+        .withParams(
+          {
+            backgroundColor: 'var(--color-light-blue)',
+            textColor: 'var(--color-dark-blue)',
+            browserColorScheme: 'light',
+          },
+          'light',
+        )
+        .withParams(
+          {
+            backgroundColor: 'var(--color-dark-blue)',
+            textColor: 'var(--color-light-blue)',
+            browserColorScheme: 'dark',
+          },
+          'dark',
+        );
+      const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const col = {
         suppressMovable: true,
         filter: true,
         cellDataType: 'text',
       };
-      const gridTheme = agGrid.themeQuartz.withParams({
-        backgroundColor: 'var(--color-light-blue)',
-        textColor: 'var(--color-dark-blue)',
-      });
-      const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const gridOptions = {
         theme: gridTheme,
         onCellFocused: onCellFocused,
